@@ -1,0 +1,13 @@
+{
+  "name": "savemedia",
+  "version": "1.0.0",
+  "description": "SaveMedia — authorized media downloader and converter (MP4 360p/720p, MP3 128/192 kbps)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/run-tests.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED",
+  "private": true
+}

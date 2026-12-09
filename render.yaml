@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: savemedia
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: CORS_ORIGIN
+        value: https://savemedia.onrender.com
+      - key: PUBLIC_BASE_URL
+        value: https://savemedia.onrender.com
+      - key: MAX_SOURCE_MB
+        value: "100"
+      - key: MAX_CONCURRENT_JOBS
+        value: "1"
