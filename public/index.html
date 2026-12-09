@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaveMedia — Download &amp; Convert Your Authorized Media</title>
+<meta name="description" content="SaveMedia converts media you own or have permission to download into MP4 (360p/720p) and MP3 (128/192 kbps). Paste a direct media URL, fetch, choose a format, download.">
+<link rel="canonical" href="/">
+<meta property="og:title" content="SaveMedia — Download Your Media">
+<meta property="og:description" content="Simple online tools for authorized media downloads and conversions.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Cpath d='M50 22v38m0 0L34 44m16 16 16-16M28 78h44' stroke='white' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="/" aria-label="SaveMedia home">
+    <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#2563eb"/><path d="M50 22v38m0 0L34 44m16 16 16-16M28 78h44" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    <span>Save<em>Media</em></span>
+  </a>
+  <nav aria-label="Main">
+    <a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Download Your Media with SaveMedia</h1>
+    <p class="subtitle">Simple online tools for authorized media downloads and conversions.</p>
+    <form id="fetch-form" class="fetch-box" novalidate>
+      <label class="sr-only" for="url-input">Media URL</label>
+      <input id="url-input" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+             placeholder="Paste your media URL here..." required>
+      <button id="fetch-btn" type="submit">Fetch</button>
+    </form>
+    <p class="hint">Paste a direct media file URL (.mp4, .webm, .mov, .mp3…) for content you own or have permission to download.
+       SaveMedia does not bypass platform restrictions, logins, or DRM.</p>
+    <p class="hint"><button id="sample-btn" type="button" class="link-btn">No URL handy? Try the built-in sample video</button></p>
+    <p id="error" class="error" role="alert" hidden></p>
+    <div id="loading" class="loading" hidden><span class="spinner" aria-hidden="true"></span> Fetching media information…</div>
+  </section>
+
+  <!-- Ad placement: intentionally disabled. Enable only after reviewing the
+       ad network's publisher policies; never place near download controls. -->
+  <aside class="ad-slot" data-ad-slot="home-below-hero" hidden aria-hidden="true"></aside>
+
+  <section id="result" class="card" hidden aria-live="polite">
+    <div class="media-head">
+      <img id="thumb" alt="" hidden>
+      <div>
+        <h2 id="media-title"></h2>
+        <p id="media-meta" class="meta"></p>
+        <p id="limitations" class="meta"></p>
+      </div>
+    </div>
+    <div id="format-groups"></div>
+    <button id="download-btn" class="primary" type="button">Download</button>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <ol>
+      <li>Paste a direct URL to media you own or may download.</li>
+      <li>Click <strong>Fetch</strong> — we check the real streams and qualities.</li>
+      <li>Choose MP4 360p/720p or MP3 128/192 kbps (only options that truly exist are shown).</li>
+      <li>Confirm with <strong>Download Now</strong> and your converted file downloads.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <nav aria-label="Footer">
+    <a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a>
+  </nav>
+  <p>Only download content you own or have permission to use. Files are processed temporarily and deleted automatically.</p>
+</footer>
+
+<div id="modal-backdrop" class="backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title">Preparing your file…</h2>
+    <dl class="modal-details">
+      <div><dt>Format</dt><dd id="modal-format"></dd></div>
+      <div><dt>Quality</dt><dd id="modal-quality"></dd></div>
+      <div id="modal-size-row" hidden><dt>File size</dt><dd id="modal-size"></dd></div>
+    </dl>
+    <div id="progress-wrap" class="progress-wrap"><div id="progress-bar" class="progress-bar"></div></div>
+    <p id="modal-status" class="meta">Converting on the server…</p>
+    <p id="modal-error" class="error" role="alert" hidden></p>
+    <div class="modal-actions">
+      <button id="modal-cancel" type="button" class="ghost">Cancel</button>
+      <button id="modal-download" type="button" class="primary" disabled>Download Now</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
